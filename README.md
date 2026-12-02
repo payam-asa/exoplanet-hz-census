@@ -186,7 +186,7 @@ its own DOI:
 
 | Version | Content | DOI |
 | --- | --- | --- |
-| v1.1 (2 Dec 2026) | Parts A–C, E and F | see Zenodo (all versions: [10.5281/zenodo.24442221](https://doi.org/10.5281/zenodo.24442221)) |
+| v1.1 (Dec 2026) | Parts A–C, E and F | [10.5281/zenodo.24741660](https://doi.org/10.5281/zenodo.24741660) |
 | v1.0 (22 Nov 2026) | Parts A–C (note 1) | [10.5281/zenodo.24442222](https://doi.org/10.5281/zenodo.24442222) |
 
 > Asadinia, P. 2026, *Rocky planets in the habitable zone: code and data* (v1.1),
