@@ -1,6 +1,6 @@
 # Rocky Planets in the Habitable Zone — a dated census of the NASA Exoplanet Archive
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24442222.svg)](https://doi.org/10.5281/zenodo.24442222)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24442221.svg)](https://doi.org/10.5281/zenodo.24442221)
 
 Code and data for two research notes in *Research Notes of the AAS*:
 
@@ -180,10 +180,17 @@ through VizieR (doi:[10.26093/cds/vizier.1355](https://doi.org/10.26093/cds/vizi
 
 ## How to cite
 
-Please cite the research notes (once published) and this archive:
+Please cite the research notes (once published) and this archive. The DOI
+10.5281/zenodo.24442221 always points to the latest version; each version also has
+its own DOI:
 
-> Asadinia, P. 2026, *Rocky planets in the habitable zone: code and data* (v1.0),
-> Zenodo, doi:10.5281/zenodo.24442222
+| Version | Content | DOI |
+| --- | --- | --- |
+| v1.1 (2 Dec 2026) | Parts A–C, E and F | see Zenodo (all versions: [10.5281/zenodo.24442221](https://doi.org/10.5281/zenodo.24442221)) |
+| v1.0 (22 Nov 2026) | Parts A–C (note 1) | [10.5281/zenodo.24442222](https://doi.org/10.5281/zenodo.24442222) |
+
+> Asadinia, P. 2026, *Rocky planets in the habitable zone: code and data* (v1.1),
+> Zenodo, doi:10.5281/zenodo.24442221
 
 GitHub's "Cite this repository" button uses `CITATION.cff`.
 
