@@ -11,6 +11,10 @@ Code and data for two research notes in *Research Notes of the AAS*:
    Solution-to-Solution Scatter in the NASA Exoplanet Archive* (Asadinia et al., in prep.) —
    notebook `Exoplanet_P2_PS_scatter_v2.ipynb`, Part E (see below).
 
+It also holds the analysis for a full paper in preparation (Asadinia, in prep.) on whether
+the quoted error bars of published solutions explain the scatter between papers —
+notebook `Exoplanet_Q2_errorbars.ipynb`, Part F (see below).
+
 For note 1, `Exoplanet_P1_P2.ipynb` downloads the NASA Exoplanet Archive Planetary Systems Composite
 Parameters table (`pscomppars`), selects rocky planets in the habitable zone (HZ),
 ranks them by the Earth Similarity Index (ESI), and flags whether each planet's
@@ -33,6 +37,13 @@ mass–radius relation. All note 1 results come from the archive download of
 | `P2E_ps_scatter_summary_2026-11-23.csv` | One row per candidate planet: number of solutions, label changes, S and R ranges |
 | `P2E_ps_solutions_candidates_2026-11-23_allsoltypes.csv`, `P2E_ps_scatter_summary_2026-11-23_allsoltypes.csv` | Same, sensitivity run including Kepler/TESS pipeline and candidate solutions |
 | `P2E_HZ_literature_scatter_2026-11-23.png` | Figure 1 of note 2 (300 dpi) |
+| `Exoplanet_Q2_errorbars.ipynb` | Part F notebook (paper in preparation): error-bar adequacy, probabilistic HZ classification, homogeneous references |
+| `Q2_F9_cell.py` … `Q2_F12_cell.py` | Source of notebook cells F9–F12 (loaded into the notebook with `%load`; kept for reference) |
+| `stellarhosts_2026-11-30.csv` | Archive snapshot of the Stellar Hosts (`stellarhosts`) table, all rows and columns (48,167 rows) |
+| `ps_suppl_2026-11-23keys_2026-11-30.csv` | Columns missing from `ps_2026-11-23.csv` (limit flags; errors of R★, M★, M_p, e) for the same Published Confirmed rows |
+| `gaiadr3_plx_missing_2026-12-02.csv` | Gaia DR3 parallaxes of three candidate hosts without a distance in the archive (VizieR I/355/gaiadr3, CfA mirror) |
+| `Q2F_*_2026-11-23_collapse.*`, `Q2F_*_SH_*_2026-11-30.csv` | Part F outputs F2–F8 (43 candidate planets) |
+| `Q2F9_*`, `Q2F9b_*`, `Q2F9c_*`, `Q2F10_*`, `Q2F12_*` (`…_collapse_allpl`) | Part F outputs F9–F12 (all planets with ≥ 2 independent solutions; references) |
 | `requirements.txt` | Python packages |
 | `CITATION.cff` | Citation metadata |
 | `LICENSE` | MIT licence (code) |
@@ -89,6 +100,50 @@ Part E loads the frozen snapshots `ps_2026-11-23.csv` and
 `pscomppars_reflinks_2026-11-24.csv` when they are in the same folder, so running it
 reproduces these numbers exactly. It also needs `P2_rocky_HZ_ranked_2026-11-22.csv`.
 
+## Part F — are the error bars big enough? (paper in preparation)
+
+`Exoplanet_Q2_errorbars.ipynb` asks whether the differences between published solutions
+are consistent with their quoted uncertainties, and how certain each candidate's
+rocky-HZ status is. It loads the frozen files only (no new download is needed to
+reproduce the results), except F11 and the three parallaxes of F12.
+
+| Cell | What it does |
+|---|---|
+| F0–F2 | Settings; frozen data; S and its asymmetric error per solution (same S as note 2) |
+| F2b | Independent solutions: rows that borrow stellar parameters from another source (`st_refname` ≠ `pl_refname`) are counted once per planet and source (`MODE = "collapse"`, main) |
+| F3, F3b, F3c, F4 | Pairwise z = Δx / σ for S, T_eff, R★, R_p; Birge ratios; robust scale (median \|z\| / 0.6745); same test on the Stellar Hosts table |
+| F5, F5b | Monte Carlo P(HZ) and P(rocky HZ) per planet (quoted errors, mixture of papers, inflated errors; weighting and isotropic sin i sensitivity) |
+| F6–F8 | Density test (Zeng et al. 2016 rock line), eccentricity, equilibrium temperature and greenhouse warming needed |
+| F9 | Same error-bar test for every planet with ≥ 2 independent Published Confirmed solutions (duplicate (planet, paper) rows reduced to one) |
+| F9b | Robustness: z in ln S; equal weight per planet/host |
+| F9c | Mixture model: \|z\| ~ (1 − f) HalfNormal(s_core) + f HalfNormal(s_out), EM fit, bootstrap over planets/hosts |
+| F10 | Each paper's own T_eff and R★ against TIC v8 (Stassun et al. 2019) and Gaia DR2 rows of the Stellar Hosts table |
+| F11 | Same against Gaia DR3 astrophysical parameters — **pending**: the Gaia archive was offline for the DR4 release on 2 Dec 2026 (the cell's saved output shows that message) |
+| F12 | Homogeneous M-dwarf radii, R★ = 1.9515 − 0.3520 M_K + 0.01680 M_K² (Mann et al. 2015; 4.6 ≤ M_K ≤ 9.8), distance from the archive parallax; P(rocky HZ) recomputed with these radii |
+
+Seeds are fixed in each Monte Carlo or bootstrap cell (F5 20261130, F5b 20261201, F6 20261202,
+F7 20261203, F8 20261204, F12 20261205, F9c 20261206). Outputs end in `_collapse` (43
+candidates) or `_collapse_allpl` (all planets).
+
+Main results so far (PS snapshot of 23 Nov 2026; Stellar Hosts of 30 Nov 2026):
+
+- 30% of Published Confirmed rows with stellar values (5,828 of 19,390) take them from
+  another source, mostly TIC v8.
+- All planets (4,190 with ≥ 2 independent solutions): the core of the \|z\| distribution is
+  narrower than the quoted errors imply (robust scale 0.65–0.85), but the tail is heavy:
+  |z| < 3 for 96–98% of pairs instead of 99.7%, and ~1% of pairs differ by more than 5σ.
+- Mixture model: pairs involving the 43 HZ candidates are more often outliers than other
+  pairs (T_eff 0.17 vs 0.07; R★ 0.31 vs 0.20; R_p 0.29 vs 0.21; S no difference).
+- With M sin i masses corrected, 8 of the 43 candidates have P(rocky HZ) ≥ 0.95
+  (TRAPPIST-1 d/e/f/g, TOI-700 d, Kepler-62 f, Kepler-1649 c, LP 890-9 c).
+- With one radius method for all M-dwarf hosts (F12), M-dwarf radii in papers before 2018 are
+  7.6% smaller than Mann et al. (2015) and those from 2018 on 0.8% smaller; 6 single-star
+  candidates change rocky-HZ label.
+- Archive consistency notes: `sy_dist` and 1000/`sy_plx` differ by > 5% for 105 of 4,625 hosts
+  (e.g. GJ 273), so F12 uses the parallax.
+
+These numbers are preliminary until the paper is published.
+
 ## Reproducing the results
 
 Tested with Python 3.7.3 in a local Jupyter notebook.
@@ -99,6 +154,7 @@ cd exoplanet-hz-census
 pip install -r requirements.txt
 jupyter notebook Exoplanet_P1_P2.ipynb            # note 1
 jupyter notebook Exoplanet_P2_PS_scatter_v2.ipynb  # note 2
+jupyter notebook Exoplanet_Q2_errorbars.ipynb      # Part F (run top to bottom)
 ```
 
 For note 1, Part A downloads a **new** copy of the archive, and the archive changes over time.
@@ -117,7 +173,10 @@ This research has made use of the NASA Exoplanet Archive, which is operated by t
 California Institute of Technology, under contract with the National Aeronautics
 and Space Administration under the Exoplanet Exploration Program
 (Planetary Systems: doi:[10.26133/NEA12](https://doi.org/10.26133/NEA12);
-Planetary Systems Composite Parameters: doi:[10.26133/NEA13](https://doi.org/10.26133/NEA13)).
+Planetary Systems Composite Parameters: doi:[10.26133/NEA13](https://doi.org/10.26133/NEA13);
+Stellar Hosts: doi:[10.26133/NEA40](https://doi.org/10.26133/NEA40)).
+Part F also uses Gaia DR3 parallaxes (Gaia Collaboration, Vallenari et al. 2023) obtained
+through VizieR (doi:[10.26093/cds/vizier.1355](https://doi.org/10.26093/cds/vizier.1355)).
 
 ## How to cite
 
@@ -131,10 +190,12 @@ GitHub's "Cite this repository" button uses `CITATION.cff`.
 ## Licence
 
 - **Code** (both notebooks): MIT — see `LICENSE`.
-- **Derived data and figures** (`P2_*` and `P2E_*` files): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Derived data and figures** (`P2_*`, `P2E_*` and `Q2F*` files): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Archive snapshots** (`pscomppars_2026-11-22.csv`, `ps_2026-11-23.csv`,
-  `pscomppars_reflinks_2026-11-24.csv`): NASA Exoplanet Archive data,
+  `pscomppars_reflinks_2026-11-24.csv`, `stellarhosts_2026-11-30.csv`,
+  `ps_suppl_2026-11-23keys_2026-11-30.csv`): NASA Exoplanet Archive data,
   redistributed unchanged; please acknowledge the archive as above.
+  `gaiadr3_plx_missing_2026-12-02.csv`: Gaia DR3 values (ESA/Gaia/DPAC), unchanged.
 
 ## Author
 
@@ -145,6 +206,10 @@ Student contributors are credited in the research note.
 ## References
 
 - Chen, J., & Kipping, D. 2017, ApJ, 834, 17
+- Gaia Collaboration, Vallenari, A., et al. 2023, A&A, 674, A1
 - Kopparapu, R. K., et al. 2014, ApJL, 787, L29
+- Mann, A. W., Feiden, G. A., Gaidos, E., Boyajian, T., & von Braun, K. 2015, ApJ, 804, 64
 - Rogers, L. A. 2015, ApJ, 801, 41
 - Schulze-Makuch, D., et al. 2011, Astrobiology, 11, 1041
+- Stassun, K. G., et al. 2019, AJ, 158, 138
+- Zeng, L., Sasselov, D. D., & Jacobsen, S. B. 2016, ApJ, 819, 127
