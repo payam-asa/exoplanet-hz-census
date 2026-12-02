@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "Rocky planets in the habitable zone: code and data for a dated census of the NASA Exoplanet Archive"
+title: "Rocky planets in the habitable zone: code and data for a dated census of the NASA Exoplanet Archive, published-solution scatter and error-bar tests"
 type: software
-version: "1.0"
-date-released: "2026-11-22"
+version: "1.1"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24442221"
 license: MIT
 repository-code: "https://github.com/payam-asa/exoplanet-hz-census"
 authors:
@@ -12,13 +13,19 @@ authors:
     affiliation: "Learn Satit Pattana School, Bangkok, Thailand"
     orcid: "https://orcid.org/0009-0002-3953-6104"
 abstract: >-
-  Jupyter notebook and data that select rocky (R <= 1.6 Earth radii) planets in
-  the Kopparapu et al. (2014) habitable zone from the NASA Exoplanet Archive
-  Planetary Systems Composite Parameters table (pscomppars, downloaded
-  22 November 2026), rank them by the Earth Similarity Index, and flag whether
-  each radius was measured by transit or estimated from a mass-radius relation.
-  Includes the archive snapshot, the ranked table of 32 planets and the
-  habitable-zone figure.
+  Jupyter notebooks and frozen data for work on rocky habitable-zone planets in
+  the NASA Exoplanet Archive. Parts A-C select rocky (R <= 1.6 Earth radii)
+  planets in the Kopparapu et al. (2014) habitable zone from the Planetary
+  Systems Composite Parameters table (22 November 2026) and flag radius
+  provenance. Part E classifies every published solution of 43 candidates
+  (Planetary Systems table, 23 November 2026). Part F (v1.1) tests whether
+  differences between published solutions are consistent with their quoted
+  uncertainties for all planets with at least two independent solutions,
+  fits a core-plus-outlier mixture model, computes Monte Carlo probabilities
+  of rocky habitable-zone status, and compares stellar parameters with TIC v8,
+  Gaia DR2 and homogeneous M-dwarf radii (Mann et al. 2015). Includes the
+  archive snapshots (incl. Stellar Hosts, 30 November 2026), all output
+  tables and figures.
 keywords:
   - exoplanets
   - habitable zone
@@ -26,3 +33,5 @@ keywords:
   - NASA Exoplanet Archive
   - rocky planets
   - reproducibility
+  - stellar parameters
+  - uncertainties
