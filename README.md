@@ -197,7 +197,7 @@ its own DOI:
 
 | Version | Content | DOI |
 | --- | --- | --- |
-| v1.2 (Dec 2026) | Part F completed: Gaia DR3 references (F11) and reference comparison (F14) | *(added after the Zenodo release)* |
+| v1.2 (4 Dec 2026) | Part F completed: Gaia DR3 references (F11) and reference comparison (F14) | [10.5281/zenodo.24820210](https://doi.org/10.5281/zenodo.24820210) |
 | v1.1 (Dec 2026) | Parts A–C, E and F | [10.5281/zenodo.24741660](https://doi.org/10.5281/zenodo.24741660) |
 | v1.0 (22 Nov 2026) | Parts A–C (note 1) | [10.5281/zenodo.24442222](https://doi.org/10.5281/zenodo.24442222) |
 
