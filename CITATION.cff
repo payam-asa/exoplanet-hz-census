@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 title: "Rocky planets in the habitable zone: code and data for a dated census of the NASA Exoplanet Archive, published-solution scatter and error-bar tests"
 type: software
-version: "1.1"
-date-released: "2026-12-02"
+version: "1.2"
+date-released: "2026-12-04"
 doi: "10.5281/zenodo.24442221"
 license: MIT
 repository-code: "https://github.com/payam-asa/exoplanet-hz-census"
@@ -18,12 +18,13 @@ abstract: >-
   planets in the Kopparapu et al. (2014) habitable zone from the Planetary
   Systems Composite Parameters table (22 November 2026) and flag radius
   provenance. Part E classifies every published solution of 43 candidates
-  (Planetary Systems table, 23 November 2026). Part F (v1.1) tests whether
+  (Planetary Systems table, 23 November 2026). Part F tests whether
   differences between published solutions are consistent with their quoted
   uncertainties for all planets with at least two independent solutions,
   fits a core-plus-outlier mixture model, computes Monte Carlo probabilities
   of rocky habitable-zone status, and compares stellar parameters with TIC v8,
-  Gaia DR2 and homogeneous M-dwarf radii (Mann et al. 2015). Includes the
+  Gaia DR2, Gaia DR3 (GSP-Phot, GSP-Spec, FLAME) and homogeneous M-dwarf radii
+  (Mann et al. 2015). Includes the
   archive snapshots (incl. Stellar Hosts, 30 November 2026), all output
   tables and figures.
 keywords:

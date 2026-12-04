@@ -38,12 +38,14 @@ mass–radius relation. All note 1 results come from the archive download of
 | `P2E_ps_solutions_candidates_2026-11-23_allsoltypes.csv`, `P2E_ps_scatter_summary_2026-11-23_allsoltypes.csv` | Same, sensitivity run including Kepler/TESS pipeline and candidate solutions |
 | `P2E_HZ_literature_scatter_2026-11-23.png` | Figure 1 of note 2 (300 dpi) |
 | `Exoplanet_Q2_errorbars.ipynb` | Part F notebook (paper in preparation): error-bar adequacy, probabilistic HZ classification, homogeneous references |
-| `Q2_F9_cell.py` … `Q2_F12_cell.py` | Source of notebook cells F9–F12 (loaded into the notebook with `%load`; kept for reference) |
+| `Q2_F9_cell.py` … `Q2_F14_cell.py` | Source of notebook cells F9–F14 (loaded into the notebook with `%load`; kept for reference; F11 is `Q2_F11v_cell.py`) |
 | `stellarhosts_2026-11-30.csv` | Archive snapshot of the Stellar Hosts (`stellarhosts`) table, all rows and columns (48,167 rows) |
 | `ps_suppl_2026-11-23keys_2026-11-30.csv` | Columns missing from `ps_2026-11-23.csv` (limit flags; errors of R★, M★, M_p, e) for the same Published Confirmed rows |
+| `gaiadr3_ap_hosts_2026-12-03.csv` | Gaia DR3 astrophysical parameters (GSP-Phot T_eff and R★, GSP-Spec T_eff, FLAME R★) of 4,739 hosts, from the Gaia ESA Archive web interface (`gaiadr3.astrophysical_parameters`), 3 Dec 2026 |
+| `gaia_dr3_host_ids.csv` | Gaia DR3 `source_id` of the 4,756 Stellar Hosts hosts with a Gaia DR3 identifier (the host list uploaded to the Gaia archive for the F11 query) |
 | `gaiadr3_plx_missing_2026-12-02.csv` | Gaia DR3 parallaxes of three candidate hosts without a distance in the archive (VizieR I/355/gaiadr3, CfA mirror) |
 | `Q2F_*_2026-11-23_collapse.*`, `Q2F_*_SH_*_2026-11-30.csv` | Part F outputs F2–F8 (43 candidate planets) |
-| `Q2F9_*`, `Q2F9b_*`, `Q2F9c_*`, `Q2F10_*`, `Q2F12_*` (`…_collapse_allpl`) | Part F outputs F9–F12 (all planets with ≥ 2 independent solutions; references) |
+| `Q2F9_*`, `Q2F9b_*`, `Q2F9c_*`, `Q2F10_*`, `Q2F12_*`, `Q2F14_*` (`…_collapse_allpl`) | Part F outputs F9–F14 (all planets with ≥ 2 independent solutions; references). F11 writes its Gaia DR3 results as `Q2F10_*_GAIADR3_*` and `Q2F10_summary_allrefs_*` |
 | `requirements.txt` | Python packages |
 | `CITATION.cff` | Citation metadata |
 | `LICENSE` | MIT licence (code) |
@@ -105,7 +107,7 @@ reproduces these numbers exactly. It also needs `P2_rocky_HZ_ranked_2026-11-22.c
 `Exoplanet_Q2_errorbars.ipynb` asks whether the differences between published solutions
 are consistent with their quoted uncertainties, and how certain each candidate's
 rocky-HZ status is. It loads the frozen files only (no new download is needed to
-reproduce the results), except F11 and the three parallaxes of F12.
+reproduce the results). F11 and the three parallaxes of F12 read frozen files too; they download only if those files are missing.
 
 | Cell | What it does |
 |---|---|
@@ -118,8 +120,9 @@ reproduce the results), except F11 and the three parallaxes of F12.
 | F9b | Robustness: z in ln S; equal weight per planet/host |
 | F9c | Mixture model: \|z\| ~ (1 − f) HalfNormal(s_core) + f HalfNormal(s_out), EM fit, bootstrap over planets/hosts |
 | F10 | Each paper's own T_eff and R★ against TIC v8 (Stassun et al. 2019) and Gaia DR2 rows of the Stellar Hosts table |
-| F11 | Same against Gaia DR3 astrophysical parameters — **pending**: the Gaia archive was offline for the DR4 release on 2 Dec 2026 (the cell's saved output shows that message) |
+| F11 | Same against Gaia DR3 astrophysical parameters (Gaia ESA Archive, 3 Dec 2026): GSP-Phot T_eff and R★; GSP-Spec T_eff with FLAME R★ |
 | F12 | Homogeneous M-dwarf radii, R★ = 1.9515 − 0.3520 M_K + 0.01680 M_K² (Mann et al. 2015; 4.6 ≤ M_K ≤ 9.8), distance from the archive parallax; P(rocky HZ) recomputed with these radii |
+| F14 | Paper − reference T_eff and R★ against reference T_eff for all four references (median per 250 K bin, 16–84% band); M dwarfs (< 3900 K) against hotter stars |
 
 Seeds are fixed in each Monte Carlo or bootstrap cell (F5 20261130, F5b 20261201, F6 20261202,
 F7 20261203, F8 20261204, F12 20261205, F9c 20261206). Outputs end in `_collapse` (43
@@ -139,6 +142,10 @@ Main results so far (PS snapshot of 23 Nov 2026; Stellar Hosts of 30 Nov 2026):
 - With one radius method for all M-dwarf hosts (F12), M-dwarf radii in papers before 2018 are
   7.6% smaller than Mann et al. (2015) and those from 2018 on 0.8% smaller; 6 single-star
   candidates change rocky-HZ label.
+- Against Gaia DR3 (F11, F14): above 3900 K all four references agree (R★ within −1.9 to −2.6%);
+  below 3900 K the Gaia radii (DR2, GSP-Phot, FLAME) are 11.6–13.2% larger than the papers', while TIC v8
+  (which uses Mann et al. 2015 for cool dwarfs) differs by −0.9%. The ~13% offset of the HZ candidates'
+  hosts is an M-dwarf effect.
 - Archive consistency notes: `sy_dist` and 1000/`sy_plx` differ by > 5% for 105 of 4,625 hosts
   (e.g. GJ 273), so F12 uses the parallax.
 
@@ -175,8 +182,12 @@ and Space Administration under the Exoplanet Exploration Program
 (Planetary Systems: doi:[10.26133/NEA12](https://doi.org/10.26133/NEA12);
 Planetary Systems Composite Parameters: doi:[10.26133/NEA13](https://doi.org/10.26133/NEA13);
 Stellar Hosts: doi:[10.26133/NEA40](https://doi.org/10.26133/NEA40)).
-Part F also uses Gaia DR3 parallaxes (Gaia Collaboration, Vallenari et al. 2023) obtained
+Part F also uses Gaia DR3 data (Gaia Collaboration, Vallenari et al. 2023): astrophysical parameters
+from the Gaia ESA Archive (Creevey et al. 2023; Andrae et al. 2023) and three parallaxes obtained
 through VizieR (doi:[10.26093/cds/vizier.1355](https://doi.org/10.26093/cds/vizier.1355)).
+This work has made use of data from the European Space Agency (ESA) mission Gaia
+(https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium
+(DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium).
 
 ## How to cite
 
@@ -186,10 +197,11 @@ its own DOI:
 
 | Version | Content | DOI |
 | --- | --- | --- |
+| v1.2 (Dec 2026) | Part F completed: Gaia DR3 references (F11) and reference comparison (F14) | *(added after the Zenodo release)* |
 | v1.1 (Dec 2026) | Parts A–C, E and F | [10.5281/zenodo.24741660](https://doi.org/10.5281/zenodo.24741660) |
 | v1.0 (22 Nov 2026) | Parts A–C (note 1) | [10.5281/zenodo.24442222](https://doi.org/10.5281/zenodo.24442222) |
 
-> Asadinia, P. 2026, *Rocky planets in the habitable zone: code and data* (v1.1),
+> Asadinia, P. 2026, *Rocky planets in the habitable zone: code and data* (v1.2),
 > Zenodo, doi:10.5281/zenodo.24442221
 
 GitHub's "Cite this repository" button uses `CITATION.cff`.
@@ -202,7 +214,7 @@ GitHub's "Cite this repository" button uses `CITATION.cff`.
   `pscomppars_reflinks_2026-11-24.csv`, `stellarhosts_2026-11-30.csv`,
   `ps_suppl_2026-11-23keys_2026-11-30.csv`): NASA Exoplanet Archive data,
   redistributed unchanged; please acknowledge the archive as above.
-  `gaiadr3_plx_missing_2026-12-02.csv`: Gaia DR3 values (ESA/Gaia/DPAC), unchanged.
+  `gaiadr3_plx_missing_2026-12-02.csv`, `gaiadr3_ap_hosts_2026-12-03.csv`: Gaia DR3 values (ESA/Gaia/DPAC), unchanged.
 
 ## Author
 
@@ -213,6 +225,8 @@ Student contributors are credited in the research note.
 ## References
 
 - Chen, J., & Kipping, D. 2017, ApJ, 834, 17
+- Andrae, R., et al. 2023, A&A, 674, A27
+- Creevey, O. L., et al. 2023, A&A, 674, A26
 - Gaia Collaboration, Vallenari, A., et al. 2023, A&A, 674, A1
 - Kopparapu, R. K., et al. 2014, ApJL, 787, L29
 - Mann, A. W., Feiden, G. A., Gaidos, E., Boyajian, T., & von Braun, K. 2015, ApJ, 804, 64
